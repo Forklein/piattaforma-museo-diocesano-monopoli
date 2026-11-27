@@ -75,7 +75,7 @@ class AttivitaIn(BaseModel):
 
     @field_validator("inizio")
     @classmethod
-    def con_fuso_orario(cls, valore: datetime) -> datetime:
+    def check_timezone(cls, valore: datetime) -> datetime:
         if valore.tzinfo is None:
             raise ValueError("indicare il fuso orario, per esempio 2026-12-05T11:00:00+01:00")
         return valore
@@ -106,7 +106,7 @@ class PrenotazioneIn(BaseModel):
     consenso_privacy: bool
 
     @model_validator(mode="after")
-    def controlli(self):
+    def check_tickets_and_consent(self):
         if self.n_interi + self.n_ridotti < 1:
             raise ValueError("indicare almeno un biglietto")
         if not self.consenso_privacy:
