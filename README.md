@@ -20,6 +20,49 @@ Project work per la laurea triennale in Informatica per le Aziende Digitali (L-3
 
 In sviluppo.
 
+## Avvio del backend
+
+Requisito: Python 3.12 o successivo. Tutti i comandi vanno eseguiti dalla cartella `backend`.
+
+**1. Creare e attivare l'ambiente virtuale**, in cui verranno installate le librerie del progetto:
+
+```bash
+# Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\activate
+
+# macOS e Linux
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**2. Installare le dipendenze:**
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+**3. Creare il database con i dati simulati** (cancella e ricrea il database locale `museo.db`):
+
+```bash
+python seed.py
+```
+
+**4. Avviare il server:**
+
+```bash
+uvicorn app.main:app --reload
+```
+
+La documentazione delle API è disponibile su http://127.0.0.1:8000/docs.
+
+**Credenziali di prova** per l'area riservata:
+
+| Ruolo | Email | Password |
+|---|---|---|
+| Amministratore | admin@museo.it | Amministratore2026 |
+| Operatore | operatore@museo.it | Operatore2026 |
+
 ## Candidato
 
 - **Nome:** Giuseppe Pisani
