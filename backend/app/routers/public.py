@@ -10,8 +10,7 @@ from ..database import get_db
 from ..models import Lingua, TipoAttivita, utc_now
 from ..services import AttivitaService, CatalogoService, FeedbackService, PrenotazioneService
 
-router = APIRouter(prefix="/api", tags=["Area pubblica"])
-
+router = APIRouter(prefix="/api", tags=["Area pubblica"]) # Il tags serve per raggruppare gli endpoint nella documentazione Swagger
 
 @router.get("/attivita", response_model=list[schemas.AttivitaOut])
 def get_calendario(

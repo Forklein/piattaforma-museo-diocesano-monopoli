@@ -12,7 +12,7 @@ from ..security import require_admin, require_staff
 from ..services import AttivitaService, DashboardService, PrenotazioneService, UtenteService
 
 # Tutti gli endpoint di questo file richiedono almeno il ruolo di operatore.
-router = APIRouter(prefix="/api/gestione", tags=["Area riservata"], dependencies=[Depends(require_staff)])
+router = APIRouter(prefix="/api/gestione", tags=["Area riservata"], dependencies=[Depends(require_staff)]) # Il tags serve per raggruppare gli endpoint nella documentazione Swagger
 
 
 # ---------- Personale (operatori e amministratori) ----------

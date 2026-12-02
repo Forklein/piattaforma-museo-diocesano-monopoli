@@ -8,7 +8,7 @@ from ..database import get_db
 from ..security import create_access_token
 from ..services import UtenteService
 
-router = APIRouter(prefix="/api/auth", tags=["Autenticazione"])
+router = APIRouter(prefix="/api/auth", tags=["Autenticazione"]) #Il tags serve per raggruppare gli endpoint nella documentazione Swagger
 
 
 @router.post("/login", response_model=schemas.TokenOut)
