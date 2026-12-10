@@ -63,6 +63,20 @@ La documentazione delle API è disponibile su http://127.0.0.1:8000/docs.
 | Amministratore | admin@museo.it | Amministratore2026 |
 | Operatore | operatore@museo.it | Operatore2026 |
 
+### Test automatici
+
+I test verificano le regole del museo (capienza, preavviso, tariffe, annullamento, feedback),
+i permessi dei ruoli e le prenotazioni simultanee. Usano un database temporaneo, quindi non
+modificano `museo.db`.
+
+Dalla cartella `backend`, con l'ambiente virtuale attivo:
+
+```
+pytest
+```
+
+Per vedere l'esito di ogni singolo test: `pytest -v`.
+
 ## Candidato
 
 - **Nome:** Giuseppe Pisani
