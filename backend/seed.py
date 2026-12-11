@@ -66,32 +66,67 @@ NOMI = [
     "Claire Martin", "Hans Muller", "Rosa Narracci", "Vito Sgobba", "Elena Dibello", "Luca Palmisano",
 ]
 
-# Attività tipo: (titolo, tipo, lingua, durata, capienza, prezzo intero, prezzo ridotto, opere illustrate)
-# Le opere illustrate sono indicate con la loro posizione nella lista OPERE.
-VISITA_IT = ("Visita guidata: i tesori del Museo Diocesano", TipoAttivita.VISITA_GUIDATA, Lingua.ITALIANO,
-             60, 25, "2.00", "0.50", [0, 1, 2])
-VISITA_EN = ("Guided tour: the treasures of the Diocesan Museum", TipoAttivita.VISITA_GUIDATA, Lingua.INGLESE,
-             60, 20, "2.00", "0.50", [0, 1, 2, 5])
-LABORATORIO = ("Laboratorio: impara l'arte al museo", TipoAttivita.LABORATORIO, Lingua.ITALIANO,
-               90, 15, "3.00", "3.00", [1, 3])
+# Attività tipo: i dati comuni a tutte le date in cui l'attività si ripete.
+# "opere" indica le opere illustrate con la loro posizione nella lista OPERE.
+VISITA_IT = {
+    "titolo": "Visita guidata: i tesori del Museo Diocesano",
+    "tipo": TipoAttivita.VISITA_GUIDATA,
+    "lingua": Lingua.ITALIANO,
+    "descrizione": "Un percorso tra le sale del museo alla scoperta delle opere più importanti: dalla stauroteca "
+                   "italo-bizantina al San Girolamo di ambito veneto, fino ai dipinti delle chiese cittadine.",
+    "destinatari": "Adulti e ragazzi dai 14 anni",
+    "durata_minuti": 60,
+    "capienza": 25,
+    "prezzo_intero": Decimal("2.00"),
+    "prezzo_ridotto": Decimal("0.50"),
+    "prezzo_gruppo": Decimal("1.50"),
+    "opere": [0, 1, 2],
+}
+VISITA_EN = {
+    "titolo": "Guided tour: the treasures of the Diocesan Museum",
+    "tipo": TipoAttivita.VISITA_GUIDATA,
+    "lingua": Lingua.INGLESE,
+    "descrizione": "A guided tour in English of the museum's main works, from the Byzantine staurotheca "
+                   "to the Venetian paintings and the portolan chart.",
+    "destinatari": "Visitatori stranieri",
+    "durata_minuti": 60,
+    "capienza": 20,
+    "prezzo_intero": Decimal("2.00"),
+    "prezzo_ridotto": Decimal("0.50"),
+    "opere": [0, 1, 2, 5],
+}
+LABORATORIO = {
+    "titolo": "Laboratorio: impara l'arte al museo",
+    "tipo": TipoAttivita.LABORATORIO,
+    "lingua": Lingua.ITALIANO,
+    "descrizione": "Dopo una breve visita, i partecipanti osservano da vicino due opere e ne realizzano "
+                   "una propria interpretazione con tecniche semplici. Il materiale è fornito dal museo.",
+    "destinatari": "Famiglie con bambini dai 6 agli 11 anni",
+    "durata_minuti": 90,
+    "capienza": 15,
+    "prezzo_intero": Decimal("3.00"),
+    "prezzo_ridotto": Decimal("3.00"),
+    "opere": [1, 3],
+}
 
 # Calendario: (giorni da oggi, ora, attività tipo, posti prenotati, voti dei feedback)
 # I giorni negativi sono nel passato. Le attività future non hanno ancora feedback.
+
 CALENDARIO = [
-    (-28, "11:00", VISITA_IT, 22, [5, 4, 5, 4]),
-    (-27, "17:30", LABORATORIO, 14, [5, 5, 4]),
-    (-21, "11:00", VISITA_IT, 18, [4, 3, 5]),
-    (-20, "17:30", VISITA_EN, 12, [5, 4]),
-    (-14, "11:00", VISITA_IT, 25, [5, 4, 4, 5]),
-    (-13, "17:30", LABORATORIO, 10, [4, 5]),
-    (-7, "11:00", VISITA_IT, 20, [3, 4, 5]),
-    (-6, "17:30", VISITA_EN, 16, [5, 5]),
-    (3, "11:00", VISITA_IT, 9, []),
-    (4, "17:30", LABORATORIO, 15, []),   # al completo: per mostrare il caso "Posti esauriti"
-    (10, "11:00", VISITA_IT, 4, []),
-    (11, "17:30", VISITA_EN, 6, []),
-    (17, "11:00", VISITA_IT, 0, []),
-    (18, "17:30", LABORATORIO, 3, []),
+    (-28, time(11, 0), VISITA_IT, 22, [5, 4, 5, 4]),
+    (-27, time(17, 30), LABORATORIO, 14, [5, 5, 4]),
+    (-21, time(11, 0), VISITA_IT, 18, [4, 3, 5]),
+    (-20, time(17, 30), VISITA_EN, 12, [5, 4]),
+    (-14, time(11, 0), VISITA_IT, 25, [5, 4, 4, 5]),
+    (-13, time(17, 30), LABORATORIO, 10, [4, 5]),
+    (-7, time(11, 0), VISITA_IT, 20, [3, 4, 5]),
+    (-6, time(17, 30), VISITA_EN, 16, [5, 5]),
+    (3, time(11, 0), VISITA_IT, 9, []),
+    (4, time(17, 30), LABORATORIO, 15, []),   # al completo: per mostrare il caso "Posti esauriti"
+    (10, time(11, 0), VISITA_IT, 4, []),
+    (11, time(17, 30), VISITA_EN, 6, []),
+    (17, time(11, 0), VISITA_IT, 0, []),
+    (18, time(17, 30), LABORATORIO, 3, []),
 ]
 
 
@@ -112,13 +147,20 @@ def main() -> None:
         oggi = utc_now().astimezone(ROMA).date()
         numero = 0  # numera le prenotazioni, per creare codici, nomi e commenti diversi
         for giorni, ora, attivita_tipo, posti, voti in CALENDARIO:
-            titolo, tipo, lingua, durata, capienza, intero, ridotto, posizioni_opere = attivita_tipo
-            ore, minuti = map(int, ora.split(":"))
             attivita = Attivita(
-                titolo=titolo, tipo=tipo, lingua=lingua, durata_minuti=durata, capienza=capienza,
-                inizio=datetime.combine(oggi + timedelta(days=giorni), time(ore, minuti), tzinfo=ROMA),
-                prezzo_intero=Decimal(intero), prezzo_ridotto=Decimal(ridotto), posti_prenotati=posti,
-                opere=[opere[i] for i in posizioni_opere],
+                titolo=attivita_tipo["titolo"],
+                tipo=attivita_tipo["tipo"],
+                lingua=attivita_tipo["lingua"],
+                descrizione=attivita_tipo["descrizione"],
+                destinatari=attivita_tipo["destinatari"],
+                durata_minuti=attivita_tipo["durata_minuti"],
+                capienza=attivita_tipo["capienza"],
+                prezzo_intero=attivita_tipo["prezzo_intero"],
+                prezzo_ridotto=attivita_tipo["prezzo_ridotto"],
+                prezzo_gruppo=attivita_tipo.get("prezzo_gruppo"),
+                opere=[opere[i] for i in attivita_tipo["opere"]],
+                inizio=datetime.combine(oggi + timedelta(days=giorni), ora, tzinfo=ROMA),
+                posti_prenotati=posti,
             )
             passata = giorni < 0
 
