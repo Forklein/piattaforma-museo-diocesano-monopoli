@@ -45,7 +45,7 @@ const Layout = () => {
 
       {/* Footer */}
       <Box component="footer" sx={{ py: 2, textAlign: 'center', color: 'text.secondary', fontSize: 14 }}>
-        Project Work di Giuseppe Pisani - Università Telematica Pegaso - A.A. 2026/2027
+        Project Work di Giuseppe Pisani - Università Telematica Pegaso - Matricola 0312401069 - Anno Accademico 2026/2027
       </Box>
 
     </Box>
