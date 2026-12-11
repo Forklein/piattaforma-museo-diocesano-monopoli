@@ -1,27 +1,22 @@
-import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout.jsx'
+import CalendarPage from './pages/CalendarPage.jsx'
+import ActivityPage from './pages/ActivityPage.jsx'
+import BookingPage from './pages/BookingPage.jsx'
+import CatalogPage from './pages/CatalogPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
-function App() {
-  const [stato, setStato] = useState('in attesa...')
-
-  // Check backend
-  useEffect(() => {
-    async function checkBackend() {
-      try {
-        const response = await fetch('/api/stato')
-        const data = await response.json()
-        setStato(data.stato)
-      } catch {
-        setStato('non raggiungibile')
-      }
-    }
-    checkBackend()
-  }, [])
-
+const App = () => {
   return (
-    <main>
-      <h1>Museo Diocesano di Monopoli</h1>
-      <p>Stato del backend: {stato}</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<CalendarPage />} />
+        <Route path="/attivita/:id" element={<ActivityPage />} />
+        <Route path="/prenotazione" element={<BookingPage />} />
+        <Route path="/catalogo" element={<CatalogPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 

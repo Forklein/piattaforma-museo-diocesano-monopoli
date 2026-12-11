@@ -1,6 +1,6 @@
 # Piattaforma digitale per il Museo Diocesano di Monopoli
 
-Web app per la prenotazione di visite guidate e laboratori, la raccolta dei feedback dei visitatori, la consultazione del catalogo delle opere e il monitoraggio delle attività del museo.
+Web app per la prenotazione di visite guidate, laboratori, raccolta dei feedback dei visitatori, consultazione del catalogo delle opere e il monitoraggio delle attività del museo.
 
 Project work per la laurea triennale in Informatica per le Aziende Digitali (L-31), Università Telematica Pegaso, traccia n. 22.
 
