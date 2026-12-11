@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
-import { Alert, AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material'
+import { Alert, AppBar, Box, Button, Container, Link, Toolbar, Typography } from '@mui/material'
 
 const MENU = [
   { percorso: '/', etichetta: 'Calendario' },
@@ -44,8 +44,12 @@ const Layout = () => {
       </Container>
 
       {/* Footer */}
-      <Box component="footer" sx={{ py: 2, textAlign: 'center', color: 'text.secondary', fontSize: 14 }}>
-        Project Work di Giuseppe Pisani - Università Telematica Pegaso - Matricola 0312401069 - Anno Accademico 2026/2027
+      <Box component="footer" sx={{ py: 2, px: 2, textAlign: 'center', color: 'text.secondary', fontSize: 14 }}>
+        Project Work di{' '}
+        <Link href="https://www.giuseppepisani.dev" target="_blank" rel="noopener noreferrer" color="inherit">
+          Giuseppe Pisani
+        </Link>{' '}
+        - Università Telematica Pegaso - Matricola 0312401069 - Anno Accademico 2026/2027
       </Box>
 
     </Box>
