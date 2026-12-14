@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link as RouterLink } from 'react-router'
 import {
   Alert, Box, Button, Chip, CircularProgress, FormControlLabel, Paper, Stack, Switch, Table, TableBody, TableCell,
   TableContainer, TableHead, TableRow, Typography,
@@ -99,7 +100,11 @@ const StaffActivitiesPage = () => {
                     <TableCell>
                       <Chip label={stato.etichetta} color={stato.colore} size="small" />
                     </TableCell>
-                    <TableCell align="right">
+                    
+                    <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                      <Button size="small" component={RouterLink} to={`/gestione/attivita/${a.id}/partecipanti`}>
+                        Partecipanti
+                      </Button>
                       <Button size="small" onClick={() => setModulo({ attivita: a })}>
                         Modifica
                       </Button>

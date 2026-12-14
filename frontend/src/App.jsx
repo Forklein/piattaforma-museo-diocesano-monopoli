@@ -10,6 +10,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import StaffActivitiesPage from './pages/staff/StaffActivitiesPage.jsx'
 import DashboardPage from './pages/staff/DashboardPage.jsx'
 import UsersPage from './pages/staff/UsersPage.jsx'
+import ParticipantsPage from './pages/staff/ParticipantsPage.jsx'
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
         <Route path="/gestione" element={<StaffLayout />}>
           <Route index element={<Navigate to="attivita" replace />} />
           <Route path="attivita" element={<StaffActivitiesPage />} />
+          <Route path="attivita/:id/partecipanti" element={<ParticipantsPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="utenti" element={<UsersPage />} />
         </Route>
