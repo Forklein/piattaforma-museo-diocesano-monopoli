@@ -9,6 +9,7 @@ Project work per la laurea triennale in Informatica per le Aziende Digitali (L-3
 **Informazioni**: Trattasi di un sistema non ufficiale del Museo Diocesano di Monopoli, ma bensì di un prototipo didattico. Il nome del museo, le sale e le opere citate sono reali mentre attività, prenotazioni, visitatori e feedback sono dati simulati.
 
 **Prototipo online:** https://museo.giuseppepisani.dev
+
 **Documentazione dell'API (Swagger):** https://museo.giuseppepisani.dev/docs
 
 Per l'area riservata si possono usare le credenziali di prova indicate più avanti, valide sia online sia in locale.
