@@ -7,6 +7,7 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import apiFetch from '../utils/api.js'
 import { LINGUE, TIPI, formatGiorno, formatOra, formatPrezzo } from '../utils/format.js'
+import BookingForm from '../components/BookingForm.jsx'
 
 const ActivityPage = () => {
   const { id } = useParams() // il numero nell'indirizzo /attivita/:id
@@ -144,6 +145,10 @@ const ActivityPage = () => {
       <Typography variant="h2" gutterBottom>
         Prenota
       </Typography>
+      <BookingForm
+        attivita={attivita}
+        onPrenotata={(nuova) => setAttivita({ ...attivita, posti_disponibili: nuova.attivita.posti_disponibili })}
+      />
     </>
   )
 }
