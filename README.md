@@ -8,17 +8,19 @@ Project work per la laurea triennale in Informatica per le Aziende Digitali (L-3
 
 **Informazioni**: Trattasi di un sistema non ufficiale del Museo Diocesano di Monopoli, ma bensì di un prototipo didattico. Il nome del museo, le sale e le opere citate sono reali mentre attività, prenotazioni, visitatori e feedback sono dati simulati.
 
+**Prototipo online:** https://museo.giuseppepisani.dev
+**Documentazione dell'API (Swagger):** https://museo.giuseppepisani.dev/docs
+
+Per l'area riservata si possono usare le credenziali di prova indicate più avanti, valide sia online sia in locale.
+
 ## Struttura del progetto
 
-| Cartella | Contenuto |
+| Cartella o file | Contenuto |
 |---|---|
-| `backend/` | API REST in Python (FastAPI) e database relazionale (SQLite in locale, PostgreSQL in produzione) |
-| `frontend/` | Interfaccia web in React con MUI |
-| `docs/` | Diagrammi UML, schema del database e documentazione |
-
-## Stato del progetto
-
-In sviluppo.
+| `backend/` | API REST in Python (FastAPI, SQLAlchemy) e database relazionale (SQLite in locale, PostgreSQL in produzione), con i test automatici (`tests/`) e il popolamento dei dati di prova (`seed.py`) |
+| `frontend/` | Interfaccia web in React con Vite e Material UI (MUI) |
+| `docs/` | Requisiti, modello dei dati, diagrammi e documentazione |
+| `vercel.json` | Configurazione della pubblicazione su Vercel |
 
 ## Avvio del backend
 
@@ -77,6 +79,18 @@ pytest
 
 Per vedere l'esito di ogni singolo test: `pytest -v`.
 
+### Configurazione
+
+Il backend legge la configurazione dalle variabili d'ambiente. In locale non serve impostarne
+nessuna: senza `DATABASE_URL` viene usato il database SQLite `backend/museo.db`.
+
+| Variabile | Predefinito | Descrizione |
+|---|---|---|
+| `DATABASE_URL` | `sqlite:///./museo.db` | indirizzo del database; online è quello di PostgreSQL (Neon) |
+| `SECRET_KEY` | chiave di sviluppo | chiave per firmare i token di accesso (JWT); **obbligatoria** quando il database non è SQLite |
+| `TOKEN_EXPIRE_MINUTES` | `120` | durata della sessione del personale, in minuti |
+| `GIORNI_PREAVVISO` | `2` | giorni prima dell'attività in cui si chiudono le prenotazioni |
+
 ## Avvio del frontend
 
 Il frontend è un'applicazione React creata con Vite, che usa Material UI (MUI) per l'interfaccia e
@@ -110,6 +124,41 @@ La web app è disponibile su http://localhost:5173. Durante lo sviluppo Vite ino
 | `/gestione/attivita` | Gestione delle attività e registrazione delle presenze | operatore, amministratore |
 | `/gestione/dashboard` | Indicatori e grafici sui visitatori | amministratore |
 | `/gestione/utenti` | Gestione degli utenti del personale | amministratore |
+
+## Pubblicazione
+
+Il prototipo è pubblicato su [Vercel](https://vercel.com) con **Vercel Services**: frontend e
+backend sono due servizi dello stesso progetto, configurati in `vercel.json`.
+
+| Componente | Dove | Note |
+|---|---|---|
+| Frontend | Vercel (rete CDN) | compilato con `npm run build` a ogni pubblicazione |
+| Backend | Vercel Functions, regione Francoforte (`fra1`) | FastAPI eseguito come funzione serverless |
+| Database | Neon (PostgreSQL), regione Francoforte | collegato tramite l'integrazione di Vercel |
+
+Le richieste che iniziano con `/api`, più `/docs` e `/openapi.json`, vanno al backend; tutte le
+altre al frontend, con `index.html` come risposta per gli indirizzi gestiti da React Router.
+Frontend e API stanno sullo stesso dominio, quindi non serve configurare CORS.
+
+Ogni push sul ramo `main` avvia automaticamente una nuova pubblicazione.
+
+Le variabili d'ambiente di produzione (`SECRET_KEY`, `DATABASE_URL`) sono impostate solo nel
+pannello di Vercel; `DATABASE_URL` è creata dall'integrazione di Neon.
+
+### Dati di prova online
+
+Le date delle attività di prova sono calcolate rispetto al giorno in cui si esegue `seed.py`.
+Per aggiornarle, il seed si esegue dal proprio computer puntando al database online, in un
+terminale dedicato da chiudere subito dopo:
+
+```
+$env:DATABASE_URL = "<indirizzo del database, dal pannello di Neon>"
+$env:SECRET_KEY = "<una chiave qualsiasi>"
+python seed.py
+```
+
+**Attenzione:** il seed cancella e ricrea tutte le tabelle, comprese le prenotazioni inserite
+online.
 
 ## Candidato
 
