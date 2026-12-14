@@ -77,6 +77,40 @@ pytest
 
 Per vedere l'esito di ogni singolo test: `pytest -v`.
 
+## Avvio del frontend
+
+Il frontend è un'applicazione React creata con Vite, che usa Material UI (MUI) per l'interfaccia e
+React Router per la navigazione tra le pagine. Richiede **Node.js 20.19 o successivo**.
+
+Dalla cartella `frontend`, installare le dipendenze:
+
+```
+npm install
+```
+
+Poi, con il backend già avviato in un altro terminale:
+
+```
+npm run dev
+```
+
+La web app è disponibile su http://localhost:5173. Durante lo sviluppo Vite inoltra al backend
+(http://localhost:8000) tutte le richieste che iniziano con `/api` (configurazione `proxy` in
+`vite.config.js`), quindi i due server devono essere attivi contemporaneamente.
+
+### Pagine
+
+| Indirizzo | Pagina | Accesso |
+|---|---|---|
+| `/` | Calendario delle attività, con filtri | pubblico |
+| `/attivita/:id` | Dettaglio dell'attività e modulo di prenotazione | pubblico |
+| `/prenotazione` | Consultazione, annullamento e feedback con il codice di prenotazione | pubblico |
+| `/catalogo` | Opere del museo, raggruppate per sala | pubblico |
+| `/login` | Accesso del personale | pubblico |
+| `/gestione/attivita` | Gestione delle attività e registrazione delle presenze | operatore, amministratore |
+| `/gestione/dashboard` | Indicatori e grafici sui visitatori | amministratore |
+| `/gestione/utenti` | Gestione degli utenti del personale | amministratore |
+
 ## Candidato
 
 - **Nome:** Giuseppe Pisani

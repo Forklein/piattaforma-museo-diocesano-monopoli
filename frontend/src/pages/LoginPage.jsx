@@ -33,7 +33,7 @@ const LoginPage = () => {
   }
 
   return (
-    <Box sx={{ maxWidth: 420, mx: 'auto' }}>
+    <Box sx={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', width: '100%', maxWidth: 420, mx: 'auto' }}>
       <Typography variant="h1" gutterBottom>
         Area riservata
       </Typography>
