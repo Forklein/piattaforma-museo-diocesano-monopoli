@@ -57,6 +57,7 @@ La piattaforma digitalizza questo processo: prenotazione online con disponibilit
 Il prototipo si concentra sul processo di prenotazione e sul monitoraggio delle attività. Le seguenti funzionalità sono state escluse deliberatamente e sono indicate come possibili sviluppi futuri:
 
 - **Registrazione dei visitatori**: il visitatore prenota senza creare un account, perché il pubblico è in gran parte occasionale (ad esempio turisti) e per raccogliere solo i dati strettamente necessari. Un account facoltativo per i visitatori abituali consentirebbe di consultare lo storico delle prenotazioni.
+- **Gestione del catalogo** (opere e sale) dall'area riservata: nel prototipo il catalogo è caricato all'avvio con lo script di popolamento (`seed.py`) e il personale può solo consultarlo. 
 - **Invio automatico di email** di conferma e promemoria, che permetterebbe anche di recuperare il codice di prenotazione smarrito.
 - **Pagamento online** dei biglietti, ad esempio tramite Stripe.
 - **Biglietteria per l'ingresso libero**, senza visita guidata.

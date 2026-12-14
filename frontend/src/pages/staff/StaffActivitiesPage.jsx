@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
-  Alert, Box, Chip, CircularProgress, FormControlLabel, Paper, Switch, Table, TableBody, TableCell, TableContainer,
-  TableHead, TableRow, Typography,
+  Alert, Box, Button, Chip, CircularProgress, FormControlLabel, Paper, Stack, Switch, Table, TableBody, TableCell,
+  TableContainer, TableHead, TableRow, Typography,
 } from '@mui/material'
+import ActivityFormDialog from '../../components/ActivityFormDialog.jsx'
 import { useAuth } from '../../context/auth.js'
 import { LINGUE, TIPI, formatGiorno, formatOra } from '../../utils/format.js'
 
@@ -19,6 +20,8 @@ const StaffActivitiesPage = () => {
   const [errore, setErrore] = useState(null)
   const [mostraPassate, setMostraPassate] = useState(false)
   const [adesso] = useState(() => new Date())
+  const [modulo, setModulo] = useState(null) // null = finestra chiusa, altrimenti { attivita } (null = nuova)
+  const [versione, setVersione] = useState(0) // aumenta dopo ogni salvataggio per ricaricare l'elenco
 
   useEffect(() => {
     let ignora = false
@@ -34,9 +37,9 @@ const StaffActivitiesPage = () => {
     return () => {
       ignora = true
     }
-  }, [authFetch])
+  }, [authFetch, versione])
 
-  // Il backend le restituisce tutte (anche passate e annullate)
+  // Il backend le restituisce tutte (anche passate e annullate): qui scegliamo quali mostrare
   const visibili = attivita?.filter((a) => mostraPassate || new Date(a.inizio) >= adesso)
 
   return (
@@ -45,11 +48,16 @@ const StaffActivitiesPage = () => {
         Gestione attività
       </Typography>
 
-      <FormControlLabel
-        control={<Switch checked={mostraPassate} onChange={(e) => setMostraPassate(e.target.checked)} />}
-        label="Mostra anche le attività già svolte"
-        sx={{ mb: 2 }}
-      />
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}
+        sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' }, mb: 2 }}>
+        <FormControlLabel
+          control={<Switch checked={mostraPassate} onChange={(e) => setMostraPassate(e.target.checked)} />}
+          label="Mostra anche le attività già svolte"
+        />
+        <Button variant="contained" onClick={() => setModulo({ attivita: null })}>
+          Nuova attività
+        </Button>
+      </Stack>
 
       {errore && <Alert severity="error">{errore}</Alert>}
 
@@ -68,6 +76,7 @@ const StaffActivitiesPage = () => {
                 <TableCell>Attività</TableCell>
                 <TableCell align="right">Posti prenotati</TableCell>
                 <TableCell>Stato</TableCell>
+                <TableCell align="right">Azioni</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -90,17 +99,33 @@ const StaffActivitiesPage = () => {
                     <TableCell>
                       <Chip label={stato.etichetta} color={stato.colore} size="small" />
                     </TableCell>
+                    <TableCell align="right">
+                      <Button size="small" onClick={() => setModulo({ attivita: a })}>
+                        Modifica
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 )
               })}
               {visibili.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4}>Nessuna attività in programma.</TableCell>
+                  <TableCell colSpan={5}>Nessuna attività in programma.</TableCell>
                 </TableRow>
               )}
             </TableBody>
           </Table>
         </TableContainer>
+      )}
+
+      {modulo && (
+        <ActivityFormDialog
+          attivita={modulo.attivita}
+          onClose={() => setModulo(null)}
+          onSaved={() => {
+            setModulo(null)
+            setVersione(versione + 1)
+          }}
+        />
       )}
     </>
   )
