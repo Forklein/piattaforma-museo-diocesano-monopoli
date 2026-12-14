@@ -15,7 +15,7 @@ Per l'area riservata si possono usare le credenziali di prova indicate più avan
 
 ## Struttura del progetto
 
-| Cartella o file | Contenuto |
+| Cartella | Contenuto |
 |---|---|
 | `backend/` | API REST in Python (FastAPI, SQLAlchemy) e database relazionale (SQLite in locale, PostgreSQL in produzione), con i test automatici (`tests/`) e il popolamento dei dati di prova (`seed.py`) |
 | `frontend/` | Interfaccia web in React con Vite e Material UI (MUI) |
