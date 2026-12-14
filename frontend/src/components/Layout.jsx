@@ -11,6 +11,7 @@ const MENU = [
   { percorso: '/', etichetta: 'Calendario' },
   { percorso: '/catalogo', etichetta: 'Opere' },
   { percorso: '/prenotazione', etichetta: 'La mia prenotazione' },
+  { percorso: '/gestione', etichetta: 'Area riservata' },
 ]
 
 const Layout = () => {
@@ -38,7 +39,7 @@ const Layout = () => {
                 key={voce.percorso}
                 component={NavLink}
                 to={voce.percorso}
-                end
+                end={voce.percorso === '/'}
                 color="inherit"
                 sx={{ '&.active': { textDecoration: 'underline', textUnderlineOffset: 6 } }}
               >
@@ -83,7 +84,7 @@ const Layout = () => {
                 key={voce.percorso}
                 component={NavLink}
                 to={voce.percorso}
-                end
+                end={voce.percorso === '/'}
                 onClick={() => setMenuAperto(false)}
                 sx={{ '&.active': { color: 'primary.main', fontWeight: 600 } }}
               >

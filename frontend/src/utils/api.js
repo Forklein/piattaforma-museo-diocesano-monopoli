@@ -14,7 +14,9 @@ const apiFetch = async (percorso, opzioni = {}) => {
     let messaggio = 'Servizio non disponibile, riprova più tardi'
     if (typeof data?.detail === 'string') messaggio = data.detail
     else if (response.status === 422) messaggio = 'Dati non validi'
-    throw new Error(messaggio)
+    const errore = new Error(messaggio)
+    errore.status = response.status // 401 (sessione scaduta)
+    throw errore
   }
   return data
 }
