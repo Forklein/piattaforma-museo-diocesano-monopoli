@@ -247,6 +247,17 @@ class UtenteService(BaseService):
         self.db.commit()
         return utente
     
+    def set_attivo(self, utente_id: int, attivo: bool, richiedente: Utente) -> Utente:
+        # Disattivare il proprio account potrebbe lasciare il museo senza amministratori
+        if utente_id == richiedente.id:
+            raise HTTPException(status_code=409, detail="Non è possibile disattivare il proprio account")
+        utente = self.db.get(Utente, utente_id)
+        if utente is None:
+            raise HTTPException(status_code=404, detail="Utente non trovato")
+        utente.attivo = attivo
+        self.db.commit()
+        return utente
+    
     
 # ---------- Dashboard ----------
 

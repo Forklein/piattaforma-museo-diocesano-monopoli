@@ -64,3 +64,22 @@ def test_crea_utente(client, login):
     assert risposta.status_code == 201
     assert "password_hash" not in risposta.json()
     assert client.post("/api/gestione/utenti", json=nuovo, headers=amministratore).status_code == 409
+    
+def test_disattiva_utente(client, login):
+    amministratore = login(Ruolo.AMMINISTRATORE)
+    operatore = login(Ruolo.OPERATORE)
+    utenti = client.get("/api/gestione/utenti", headers=amministratore).json()
+    id_operatore = next(u["id"] for u in utenti if u["ruolo"] == "operatore")
+    risposta = client.patch(f"/api/gestione/utenti/{id_operatore}", json={"attivo": False}, headers=amministratore)
+    assert risposta.json()["attivo"] is False
+    # Il token già ottenuto non vale più, e un nuovo login viene rifiutato
+    assert client.get("/api/gestione/attivita", headers=operatore).status_code == 401
+    credenziali = {"email": "operatore@esempio.it", "password": "Password-di-prova"}
+    assert client.post("/api/auth/login", json=credenziali).status_code == 401
+
+
+def test_non_si_disattiva_se_stessi(client, login):
+    amministratore = login(Ruolo.AMMINISTRATORE)
+    id_amministratore = client.get("/api/gestione/utenti", headers=amministratore).json()[0]["id"]
+    risposta = client.patch(f"/api/gestione/utenti/{id_amministratore}", json={"attivo": False}, headers=amministratore)
+    assert risposta.status_code == 409

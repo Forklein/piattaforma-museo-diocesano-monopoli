@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from .. import schemas
 from ..database import get_db
-from ..models import utc_now
+from ..models import Utente, utc_now
 from ..security import require_admin, require_staff
 from ..services import AttivitaService, DashboardService, PrenotazioneService, UtenteService
 
@@ -61,3 +61,8 @@ def get_utenti(db: Session = Depends(get_db)):
 @router.post("/utenti", response_model=schemas.UtenteOut, status_code=201, dependencies=[Depends(require_admin)])
 def create_utente(dati: schemas.UtenteIn, db: Session = Depends(get_db)):
     return UtenteService(db).create(dati)
+
+@router.patch("/utenti/{utente_id}", response_model=schemas.UtenteOut)
+def set_stato_utente(utente_id: int, dati: schemas.UtenteStato, amministratore: Utente = Depends(require_admin),
+                     db: Session = Depends(get_db)):
+    return UtenteService(db).set_attivo(utente_id, dati.attivo, amministratore)

@@ -178,7 +178,9 @@ class UtenteIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
     ruolo: Ruolo
-
+    
+class UtenteStato(BaseModel):
+    attivo: bool
 
 class UtenteOut(SchemaOut):
     id: int
