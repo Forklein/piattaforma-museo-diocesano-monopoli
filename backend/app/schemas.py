@@ -203,6 +203,14 @@ class AndamentoSettimana(BaseModel):
     settimana: str
     prenotazioni: int
     partecipanti: int
+    
+
+class CommentoOut(BaseModel):
+    voto: int
+    commento: str
+    creato_il: datetime
+    attivita: str
+    data_attivita: datetime
 
 
 class DashboardOut(BaseModel):
@@ -219,4 +227,4 @@ class DashboardOut(BaseModel):
     per_tipo: list[IndicatoriGruppo]
     per_lingua: list[IndicatoriGruppo]
     andamento: list[AndamentoSettimana]
-    ultimi_commenti: list[FeedbackOut]
+    ultimi_commenti: list[CommentoOut]

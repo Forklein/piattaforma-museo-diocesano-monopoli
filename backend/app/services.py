@@ -339,9 +339,12 @@ class DashboardService(BaseService):
         return [schemas.AndamentoSettimana(settimana=s, prenotazioni=v[0], partecipanti=v[1])
                 for s, v in sorted(settimane.items())]
 
-    def _latest_commenti(self, nel_periodo, quanti: int = 5) -> list[Feedback]:
-        return list(self.db.scalars(
-            select(Feedback).join(Prenotazione).join(Attivita)
+    def _latest_commenti(self, nel_periodo, quanti: int = 5) -> list[schemas.CommentoOut]:
+        righe = self.db.execute(
+            select(Feedback.voto, Feedback.commento, Feedback.creato_il,
+                   Attivita.titolo.label("attivita"), Attivita.inizio.label("data_attivita"))
+            .select_from(Feedback).join(Prenotazione).join(Attivita)
             .where(nel_periodo, Feedback.commento.is_not(None))
             .order_by(Feedback.creato_il.desc()).limit(quanti)
-        ))
+        )
+        return [schemas.CommentoOut(**riga._mapping) for riga in righe]

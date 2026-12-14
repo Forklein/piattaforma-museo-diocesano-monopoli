@@ -49,11 +49,12 @@ def test_registra_presenza(client, login, prenotazione_passata):
 
 
 def test_dashboard(client, login, prenotazione_passata):
-    client.post("/api/feedback", json={"codice": "PASSATA1", "voto": 4})
+    client.post("/api/feedback", json={"codice": "PASSATA1", "voto": 4, "commento": "Bella visita"})
     dati = client.get("/api/gestione/dashboard", headers=login(Ruolo.AMMINISTRATORE)).json()
     assert dati["partecipanti"] == 2
     assert dati["tasso_riempimento"] == 0.2  # 2 posti occupati su 10
     assert dati["voto_medio"] == 4.0
+    assert dati["ultimi_commenti"][0]["attivita"] == "Visita di prova"
 
 
 def test_crea_utente(client, login):
