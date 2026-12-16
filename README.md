@@ -80,6 +80,19 @@ pytest
 
 Per vedere l'esito di ogni singolo test: `pytest -v`.
 
+## Esperimenti
+
+La cartella `backend/esperimenti/` contiene due script che misurano il comportamento
+del sistema in situazioni particolari. Usano sempre un database SQLite temporaneo,
+quindi non modificano `museo.db` né il database online.
+
+Si lanciano dalla cartella `backend`, con l'ambiente virtuale attivo:
+
+| Comando | Spiegazione |
+|---|---|
+| `python -m esperimenti.concorrenza` | 50 prenotazioni simultanee su un'attività da 10 posti: confronto tra un metodo "ingenuo" (lettura, controllo, scrittura) e l'`UPDATE` atomico usato dal backend |
+| `python -m esperimenti.numeri` | somma di importi in euro con i numeri `float` e con `Decimal`, e arrotondamento al centesimo |
+
 ### Configurazione
 
 Il backend legge la configurazione dalle variabili d'ambiente. In locale non serve impostarne
@@ -136,10 +149,6 @@ backend sono due servizi dello stesso progetto, configurati in `vercel.json`.
 | Frontend | Vercel (rete CDN) | compilato con `npm run build` a ogni pubblicazione |
 | Backend | Vercel Functions, regione Francoforte (`fra1`) | FastAPI eseguito come funzione serverless |
 | Database | Neon (PostgreSQL), regione Francoforte | collegato tramite l'integrazione di Vercel |
-
-Le richieste che iniziano con `/api`, più `/docs` e `/openapi.json`, vanno al backend; tutte le
-altre al frontend, con `index.html` come risposta per gli indirizzi gestiti da React Router.
-Frontend e API stanno sullo stesso dominio, quindi non serve configurare CORS.
 
 Ogni push sul ramo `main` avvia automaticamente una nuova pubblicazione.
 
